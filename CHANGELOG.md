@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.0.8] - 2026-12-08
+### :bug: Bug Fixes
+- [`289a5cd`](https://github.com/terraform-az-modules/terraform-azurerm-flexible-postgresql/commit/289a5cd1c4a482329c0e95edca1c8080c86f34f3) - raise azurerm floor to 4.31.0 and update example module pins *(PR [#36](https://github.com/terraform-az-modules/terraform-azurerm-flexible-postgresql/pull/36) by [@tf-bot](https://github.com/tf-bot))*
+  - :arrow_lower_right: *fixes issue [#35](https://github.com/terraform-az-modules/terraform-azurerm-flexible-postgresql/issues/35) opened by [@tf-bot](https://github.com/tf-bot)*
+
+### :wrench: Chores
+- [`4a1a4e3`](https://github.com/terraform-az-modules/terraform-azurerm-flexible-postgresql/commit/4a1a4e3e4bea56dc640edb3d3f19488b414f99da) - **deps**: bump actions/checkout from 3 to 6 *(commit by [@dependabot[bot]](https://github.com/apps/dependabot))*
+- [`a5e1fa0`](https://github.com/terraform-az-modules/terraform-azurerm-flexible-postgresql/commit/a5e1fa0c6fa86dac07b6cb78d56601554396f202) - **deps**: bump actions/checkout from 6 to 7 *(commit by [@dependabot[bot]](https://github.com/apps/dependabot))*
+
+
 ## [v1.0.7] - 2026-04-07
 ### :bug: Bug Fixes
 - [`64d17fe`](https://github.com/terraform-az-modules/terraform-azurerm-flexible-postgresql/commit/64d17fe96f3ebd1a48531bca8419d5c6e958f058) - private_dns_group_id of pe *(PR [#27](https://github.com/terraform-az-modules/terraform-azurerm-flexible-postgresql/pull/27) by [@ashekhawat-cd](https://github.com/ashekhawat-cd))*
@@ -32,3 +42,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Bump required_version to >= 1.10.0
 [v1.0.6]: https://github.com/terraform-az-modules/terraform-azurerm-flexible-postgresql/compare/v1.0.5...v1.0.6
 [v1.0.7]: https://github.com/terraform-az-modules/terraform-azurerm-flexible-postgresql/compare/v1.0.6...v1.0.7
+[v1.0.8]: https://github.com/terraform-az-modules/terraform-azurerm-flexible-postgresql/compare/v1.0.7...v1.0.8
