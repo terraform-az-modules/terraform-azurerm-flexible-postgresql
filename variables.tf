@@ -151,8 +151,8 @@ variable "delegated_subnet_id" {
 
 variable "sku_name" {
   type        = string
-  default     = "Standard_B1ms"
-  description = " The SKU Name for the PostgreSQL Flexible Server."
+  default     = "B_Standard_B1ms"
+  description = "The SKU name for the PostgreSQL Flexible Server, in tier_name form (for example B_Standard_B1ms, GP_Standard_D2s_v3)."
 }
 
 variable "create_mode" {
