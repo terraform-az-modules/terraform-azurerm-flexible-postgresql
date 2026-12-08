@@ -13,7 +13,7 @@ data "azurerm_client_config" "current_client_config" {}
 ##-----------------------------------------------------------------------------
 module "resource_group" {
   source      = "terraform-az-modules/resource-group/azurerm"
-  version     = "1.0.3"
+  version     = "1.0.4"
   name        = "core"
   environment = "dev"
   location    = "centralindia"
@@ -25,7 +25,7 @@ module "resource_group" {
 # ------------------------------------------------------------------------------
 module "vnet" {
   source              = "terraform-az-modules/vnet/azurerm"
-  version             = "1.0.3"
+  version             = "1.0.4"
   name                = "core"
   environment         = "dev"
   label_order         = ["name", "environment", "location"]
@@ -39,7 +39,7 @@ module "vnet" {
 # ------------------------------------------------------------------------------
 module "subnet" {
   source               = "terraform-az-modules/subnet/azurerm"
-  version              = "1.0.1"
+  version              = "1.0.3"
   environment          = "dev"
   label_order          = ["name", "environment", "location"]
   resource_group_name  = module.resource_group.resource_group_name
@@ -73,7 +73,7 @@ module "subnet" {
 # ------------------------------------------------------------------------------
 module "log-analytics" {
   source                      = "terraform-az-modules/log-analytics/azurerm"
-  version                     = "1.0.2"
+  version                     = "2.1.0"
   name                        = "core"
   environment                 = "dev"
   label_order                 = ["name", "environment", "location"]
@@ -88,7 +88,7 @@ module "log-analytics" {
 # ------------------------------------------------------------------------------
 module "vault" {
   source                        = "terraform-az-modules/key-vault/azurerm"
-  version                       = "1.0.1"
+  version                       = "3.2.0"
   name                          = "core"
   environment                   = "dev"
   label_order                   = ["name", "environment", "location"]
@@ -119,7 +119,7 @@ module "vault" {
 ##-----------------------------------------------------------------------------
 module "private_dns" {
   source              = "terraform-az-modules/private-dns/azurerm"
-  version             = "1.0.2"
+  version             = "1.0.8"
   name                = "core"
   environment         = "dev"
   location            = module.resource_group.resource_group_location
@@ -152,12 +152,12 @@ module "flexible-postgresql" {
   #(Resources to recreate when changing private to public cluster or vise-versa )
   log_analytics_workspace_id = module.log-analytics.workspace_id
   # Database encryption with costumer manage keys
-  cmk_encryption_enabled  = true
-  key_vault_id            = module.vault.id
-  admin_objects_ids       = [data.azurerm_client_config.current_client_config.object_id]
-  enable_private_endpoint = false
-  private_dns_zone_id     = module.private_dns.private_dns_zone_ids.postgresql_server #private_dns_id is passed when we don't use private endpoint
-  delegated_subnet_id     = module.subnet.subnet_ids.subnet1
+  cmk_encryption_enabled       = true
+  key_vault_id                 = module.vault.id
+  admin_objects_ids            = [data.azurerm_client_config.current_client_config.object_id]
+  enable_private_endpoint      = false
+  vnet_int_private_dns_zone_id = module.private_dns.private_dns_zone_ids.postgresql_server # server DNS zone for VNet integration (no private endpoint)
+  delegated_subnet_id          = module.subnet.subnet_ids.subnet1
 
   # provide the required values to attach aad group
   active_directory_auth_enabled = true
