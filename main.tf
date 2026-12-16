@@ -242,3 +242,19 @@ resource "azurerm_postgresql_flexible_server_firewall_rule" "main" {
 
   depends_on = [azurerm_postgresql_flexible_server.main]
 }
+
+##-----------------------------------------------------------------------------
+## PostgreSQL Flexible Server Active Directory Additional Administrators
+##-----------------------------------------------------------------------------
+resource "azurerm_postgresql_flexible_server_active_directory_administrator" "additional" {
+  for_each            = var.enabled && var.active_directory_auth_enabled ? var.additional_entra_admins : {}
+  server_name         = azurerm_postgresql_flexible_server.main[0].name
+  resource_group_name = var.resource_group_name
+  tenant_id           = data.azurerm_client_config.current.tenant_id
+  object_id           = each.value.object_id
+  principal_name      = each.value.principal_name
+  principal_type      = each.value.principal_type
+
+  # Serialise with the group admin — concurrent admin writes on one server conflict.
+  depends_on = [azurerm_postgresql_flexible_server_active_directory_administrator.main]
+}

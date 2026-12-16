@@ -470,3 +470,21 @@ variable "private_endpoint_location" {
   default     = null
   description = "The Location for the private Endpoint of PostgreSQL Flexible Server."
 }
+
+##-----------------------------------------------------------------------------
+## PostgreSQL Flexible Server Active Directory Additional Administrators
+##-----------------------------------------------------------------------------
+variable "additional_entra_admins" {
+  type = map(object({
+    object_id      = string
+    principal_name = string
+    principal_type = string
+  }))
+  default     = {}
+  description = "Extra Entra admins (Group, User or ServicePrincipal) by object ID — no directory lookup. Map keys must be static."
+
+  validation {
+    condition     = alltrue([for a in values(var.additional_entra_admins) : contains(["Group", "User", "ServicePrincipal"], a.principal_type)])
+    error_message = "principal_type must be Group, User or ServicePrincipal."
+  }
+}
